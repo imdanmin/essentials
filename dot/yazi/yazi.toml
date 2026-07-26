@@ -53,6 +53,9 @@ open = [
 	{ run = 'start "" %s1',    desc = "Open", for = "windows", orphan = true },
 	{ run = "termux-open %s1", desc = "Open", for = "android" },
 ]
+reveal_image = [
+    { run = "feh --draw-filename %s", desc = "Reveal Image", for = "linux",  orphan = true },
+]
 reveal = [
 	{ run = "xdg-open %d1",         desc = "Reveal", for = "linux" },
 	{ run = "open -R %s1",          desc = "Reveal", for = "macos" },
@@ -75,7 +78,7 @@ rules = [
 	# Text
 	{ mime = "text/*", use = [ "edit", "reveal" ] },
 	# Image
-	{ mime = "image/*", use = [ "open", "reveal" ] },
+	{ mime = "image/*", use = [ "reveal_image", "open" ] },
 	# Video
 	{ mime = "video/*", use = [ "play", "reveal" ] },
 	# Audio

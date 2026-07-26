@@ -27,20 +27,20 @@
 (setq doom-theme 'doom-nord-aurora)
 
 ;; Org Header Sizes
-(after! org
-  (custom-set-faces!
-    '(org-level-1 :weight bold :slant italic :height 2.2 :foreground "#EE7733")
-    '(org-level-2 :weight bold :slant italic :height 1.8 :foreground "#009E73")
-    '(org-level-3 :weight bold :slant italic :height 1.4 :foreground "#0072B5")
-    '(org-level-4 :weight bold :slant italic :height 1.1 :foreground "#D55E00")
-    '(org-level-5 :weight bold :slant italic :height 1.05 :foreground "#CC79A7")
-    '(org-level-6 :weight bold :slant italic :height 1.0 :foreground "#E69F00")
-    '(org-level-7 :weight bold :slant italic :height 1.0 :foreground "#33BBEE")
-    '(org-level-8 :weight bold :slant italic :height 1.0 :foreground "#BBBBBB")
-    '(org-modern-date-active :height 1.6)
-    '(org-modern-date-inactive :height 1.6)
-    '(org-todo :inherit (org-todo org-modern-label) :height 1.6)
-    '(org-special-keyword :underline t :height 1.6)))
+;; (after! org
+;;   (custom-set-faces!
+;;     '(org-level-1 :weight bold :slant italic :height 2.2 :foreground "#EE7733")
+;;     '(org-level-2 :weight bold :slant italic :height 1.8 :foreground "#009E73")
+;;     '(org-level-3 :weight bold :slant italic :height 1.4 :foreground "#0072B5")
+;;     '(org-level-4 :weight bold :slant italic :height 1.1 :foreground "#D55E00")
+;;     '(org-level-5 :weight bold :slant italic :height 1.05 :foreground "#CC79A7")
+;;     '(org-level-6 :weight bold :slant italic :height 1.0 :foreground "#E69F00")
+;;     '(org-level-7 :weight bold :slant italic :height 1.0 :foreground "#33BBEE")
+;;     '(org-level-8 :weight bold :slant italic :height 1.0 :foreground "#BBBBBB")
+;;     '(org-modern-date-active :height 1.6)
+;;     '(org-modern-date-inactive :height 1.6)
+;;     '(org-todo :inherit (org-todo org-modern-label) :height 1.6)
+;;     '(org-special-keyword :underline t :height 1.6)))
 
 ;; If you or Emacs can't find your font, use 'M-x describe-font' to look them
 ;; up, `M-x eval-region' to execute elisp code, and 'M-x doom/reload-font' to
@@ -58,6 +58,9 @@
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!
 (setq org-directory "~/Documents/org")
+
+;; Enable yasnippet
+(yas-global-mode)
 
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
@@ -177,24 +180,24 @@
 ;; Menu Items
 
 ;; Remove everything but org-agenda
-(setq +doom-dashboard-menu-sections
-        (cl-remove-if (lambda (section)
-                (member (car section)
-                        '("Recently opened files"
-                                "Reload last session"
-                                "Open project"
-                                "Jump to bookmark"
-                                "Open org-agenda"
-                                "Open private configuration")))
-                                +doom-dashboard-menu-sections))
+;; (setq +doom-dashboard-menu-sections
+;;         (cl-remove-if (lambda (section)
+;;                 (member (car section)
+;;                         '("Recently opened files"
+;;                                 "Reload last session"
+;;                                 "Open project"
+;;                                 "Jump to bookmark"
+;;                                 "Open org-agenda"
+;;                                 "Open private configuration")))
+;;                                 +doom-dashboard-menu-sections))
 
 ;; Shortcut to open agenda file
-(add-to-list '+doom-dashboard-menu-sections
-             '("Open org-agenda file"
-               :icon (nerd-icons-octicon "nf-oct-log" :face 'doom-dashboard-menu-title)
-               :when (featurep! :lang org)
-               ;; :face (:inherit (doom-dashboard-menu-title bold))
-               :action +my/open-org-agenda-file))
+;; (add-to-list '+doom-dashboard-menu-sections
+;;              '("Open org-agenda file"
+;;                :icon (nerd-icons-octicon "nf-oct-log" :face 'doom-dashboard-menu-title)
+;;                :when (featurep! :lang org)
+;;                ;; :face (:inherit (doom-dashboard-menu-title bold))
+;;                :action +my/open-org-agenda-file))
 
 ;; Open org-agenda and show all agenda and all TODOs
 (defun +my/org-agenda-all-todos ()
@@ -202,13 +205,13 @@
   (interactive)
   (org-agenda nil "n"))
 
-(add-to-list '+doom-dashboard-menu-sections
-             '("Show all agenda & TODOs"
-               :icon (nerd-icons-octicon "nf-oct-calendar" :face 'doom-dashboard-menu-title)
-               :when (featurep! :lang org)
-               :key "SPC o A n"
-               ;; :face (:inherit (doom-dashboard-menu-title bold))
-               :action +my/org-agenda-all-todos))
+;; (add-to-list '+doom-dashboard-menu-sections
+;;              '("Show all agenda & TODOs"
+;;                :icon (nerd-icons-octicon "nf-oct-calendar" :face 'doom-dashboard-menu-title)
+;;                :when (featurep! :lang org)
+;;                :key "SPC o A n"
+;;                ;; :face (:inherit (doom-dashboard-menu-title bold))
+;;                :action +my/org-agenda-all-todos))
 
 ;; Open org-daily
 ;; (add-to-list '+doom-dashboard-menu-sections

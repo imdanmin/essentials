@@ -237,8 +237,10 @@ abbr -a 'music' 'yt-dlp -f "bestaudio/best" -x --audio-format flac --embed-thumb
 
 abbr -a 'ocrmypdf' 'ocrmypdf --output-type pdf --redo-ocr --jbig2-lossy --optimize 2'
 
+abbr -a 'enable-camera' 'sudo modprobe uvcvideo'
+
 # tomatoshell
-abbr -a 'pom' 'tomatoshell -t 25 -d 5 -n 6'
+# abbr -a 'pom' 'tomatoshell -t 25 -d 5 -n 6'
 
 # yazi
 function y
