@@ -37,7 +37,7 @@ edit = [
 ]
 play = [
 	# { run = "xdg-open %s1",                desc = "Play", for = "linux" },
-	{ run = "mpv %s", block = true, orphan = false,                desc = "Play", for = "linux" },
+	{ run = "mpv --force-window %s", block = false, orphan = true,                desc = "Play", for = "linux" },
 	{ run = "open %s",                     desc = "Play", for = "macos" },
 	{ run = 'start "" %s1', orphan = true, desc = "Play", for = "windows" },
 	{ run = "termux-open %s1",             desc = "Play", for = "android" },
@@ -45,7 +45,7 @@ play = [
 	{ run = "mediainfo %s1 & pause", block = true, desc = "Show media info", for = "windows" },
 ]
 play_audio = [
-    { run = "mpv --no-video %s", block = true, desc = "Play Audio", for = "linux"},
+    { run = "mpv --no-video %s", block = true, orphan = false, desc = "Play Audio", for = "linux"},
 ]
 open = [
 	{ run = "xdg-open %s1",    desc = "Open", for = "linux" },

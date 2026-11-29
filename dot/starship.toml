@@ -1,0 +1,118 @@
+# ~/.config/starship.toml
+# Universal ASCII config — works in every terminal and font
+
+add_newline = true
+command_timeout = 1000
+
+# Right-side prompt (zsh/fish/PowerShell; bash ignores it)
+right_format = '$time'
+
+# ─────────────────────────────────────────────
+# Exit code — e.g.  exit 127
+# ─────────────────────────────────────────────
+[status]
+disabled = false
+format = '[$symbol$status]($style) '
+symbol = 'exit '
+style = 'bold #FF40FF'
+map_symbol = true      # friendlier hints: 127 = not found, 126 = not executable
+pipestatus = true      # shows every exit code in a pipeline, e.g. exit 0|1
+
+# ─────────────────────────────────────────────
+# tmux — when you're INSIDE a session
+# e.g.  tmux main | win 2/5 | 3 sessions
+# ─────────────────────────────────────────────
+[custom.tmux_current]
+command = '''
+ses=$(tmux display-message -p '#S' 2>/dev/null)
+win=$(tmux display-message -p '#I' 2>/dev/null)
+wins=$(tmux list-windows 2>/dev/null | wc -l | tr -d ' ')
+total=$(tmux list-sessions 2>/dev/null | wc -l | tr -d ' ')
+echo "$ses | win $win/$wins | $total sessions"
+'''
+when = 'test -n "$TMUX"'
+shell = ['sh']
+symbol = 'tmux '
+format = '[$symbol$output]($style) '
+style = 'bold green'
+description = 'Current tmux session, window position, session count'
+
+# ─────────────────────────────────────────────
+# tmux — when you're OUTSIDE but a server runs
+# e.g.  tmux 3 sessions: +main -work -dev
+# + = attached, - = detached
+# ─────────────────────────────────────────────
+[custom.tmux_sessions]
+command = '''
+list=$(tmux list-sessions -F '#{?session_attached,+,-}#S' 2>/dev/null)
+n=$(printf '%s\n' "$list" | grep -c .)
+shown=$(printf '%s\n' "$list" | head -n 4 | paste -sd' ' -)
+extra=$((n - 4))
+[ "$extra" -gt 0 ] && shown="$shown ... +$extra more"
+word=session
+[ "$n" -ne 1 ] && word=sessions
+echo "$n $word: $shown"
+'''
+when = 'test -z "$TMUX" && tmux info >/dev/null 2>&1'
+shell = ['sh']
+symbol = 'tmux '
+format = '[$symbol$output]($style) '
+style = 'bold green'
+description = 'tmux sessions with attachment markers'
+
+# ─────────────────────────────────────────────
+# Command duration (only if > 2s) — e.g.  took 12s
+# ─────────────────────────────────────────────
+[cmd_duration]
+min_time = 2000
+format = '[took $duration]($style) '
+style = 'bold yellow'
+show_notifications = false
+min_time_to_notify = 30000
+
+# ─────────────────────────────────────────────
+# Directory & Git — all ASCII
+# ─────────────────────────────────────────────
+[directory]
+truncation_symbol = '.../'
+
+[git_branch]
+truncation_length = 20
+truncation_symbol = '...'
+
+[git_status]
+ahead = '^${count}'                        # commits ahead of remote
+behind = 'v${count}'                       # commits behind remote
+diverged = '^${ahead_count} v${behind_count}'
+conflicted = '=${count}'
+untracked = '?${count}'
+stashed = '\$${count}'
+modified = '!${count}'
+staged = '+${count}'
+renamed = '>${count}'
+deleted = 'x${count}'
+style = 'bold red'
+
+# ─────────────────────────────────────────────
+# Nested shell warning — e.g.  lvl 2
+# ─────────────────────────────────────────────
+[shlvl]
+disabled = false
+format = '[lvl $shlvl]($style) '
+style = 'bold yellow'
+
+# ─────────────────────────────────────────────
+# Time on the right side
+# ─────────────────────────────────────────────
+[time]
+disabled = false
+format = '[$time]($style) '
+time_format = '%H:%M'
+style = 'bright-black'
+
+# ─────────────────────────────────────────────
+# Prompt character
+# ─────────────────────────────────────────────
+[character]
+success_symbol = '[>](bold purple)'
+error_symbol = '[>](bold magenta)'

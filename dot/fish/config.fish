@@ -1,5 +1,6 @@
 ## Source from conf.d before our fish config
-source /usr/share/cachyos-fish-config/conf.d/done.fish
+starship init fish | source
+# source /usr/share/cachyos-fish-config/conf.d/done.fish
 
 # vim
 set VISUAL "vim"
@@ -11,7 +12,7 @@ fish_add_path ~/.config/emacs/bin
 # go
 fish_add_path ~/Documents/git/go/bin
 fish_add_path /usr/lib/go/bin
-export GOPATH="$HOME/Documents/git/go"
+export GOPATH="$HOME/Documents/Coode/lang/go"
 
 # fzf
 fzf --fish | source
@@ -61,8 +62,8 @@ function fish_greeting
     fastfetch
     echo
     ascii_center --string $(pacman_last_update)
-    echo
-    ascii_center --file "/home/dan/Documents/todo"
+    # echo
+    # ascii_center --file "/home/dan/Documents/todo"
 end
 
 # Format man pages
@@ -153,6 +154,13 @@ function copy
     end
 end
 
+function toilet-test
+    for i in (ls /usr/share/figlet/ | string match -v '*-*' | string replace -r '\..*$' '')
+        echo -e "\n\n$i"
+        toilet -f $i "THE QUICK BROWN FOX JUMPED OVER THE LAZY DOG"
+    end
+end
+
 ## Useful aliases
 # Replace ls with eza
 alias l='eza -l --color=always --group-directories-first --icons' # preferred listing
@@ -218,7 +226,8 @@ alias cls='echo "" > "$HOME/.local/share/fish/fish_history"'
 abbr -a 'pdfsplit' 'qpdf --empty --pages A.pdf 1-, -- B.pdf'
 
 # abbr -a 'upd' 'sudo pacman -Syyu && yay -Syyu && doom upgrade && flatpak update'
-abbr -a 'upd' 'sudo cachyos-rate-mirrors && sudo pacman -Syyu && flatpak update'
+# abbr -a 'upd' 'sudo cachyos-rate-mirrors && sudo pacman -Syyu && flatpak update'
+abbr -a 'upd' 'sudo pacman -Syyu && flatpak update'
 
 abbr -a 'ytdlp' 'yt-dlp \
     -f "bestvideo[height<=480][vcodec^=avc1]+bestaudio[acodec^=mp4a]/best[height<=480]" \

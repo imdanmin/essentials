@@ -1,6 +1,6 @@
 #!/bin/bash
 
-file="$HOME/Documents/git/essentials/Scripts/emoji/emoji.txt"
+file="$HOME/Documents/Coode/essentials/Scripts/emoji/emoji.txt"
 
 if [[ ! -f "$file" ]]; then
   echo "Error: File '$file' not found." >&2
