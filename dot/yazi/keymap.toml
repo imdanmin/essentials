@@ -144,6 +144,7 @@ keymap = [
 	{ on = [ "g", "f" ],       run = "follow",           desc = "Follow hovered symlink" },
 
     # Custom Goto
+	{ on = [ "g", "r" ],       run = "cd /run/media/$USER",     desc = "Go Removable Storage" },
 	{ on = [ "g", "x" ],       run = "cd ~/Documents/Coode",     desc = "Go Code" },
     { on = [ "g", "D" ],       run = "cd ~/Documents/",   desc = "Go ~/Documents" },
 	{ on = [ "g", "l" ],       run = "cd ~/.local/",   desc = "Go ~/.local" },

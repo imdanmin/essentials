@@ -225,6 +225,9 @@ alias cls='echo "" > "$HOME/.local/share/fish/fish_history"'
 # qpdf new empty pdf
 abbr -a 'pdfsplit' 'qpdf --empty --pages A.pdf 1-, -- B.pdf'
 
+# shut off display
+abbr -a 'screen-off' 'kscreen-doctor --dpms off'
+
 # abbr -a 'upd' 'sudo pacman -Syyu && yay -Syyu && doom upgrade && flatpak update'
 # abbr -a 'upd' 'sudo cachyos-rate-mirrors && sudo pacman -Syyu && flatpak update'
 abbr -a 'upd' 'sudo pacman -Syyu && flatpak update'
