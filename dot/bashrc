@@ -1,0 +1,79 @@
+#
+# ~/.bashrc
+#
+# Skip setup for non-interactive shells.
+[[ $- != *i* ]] && return
+
+# Use vi editing mode in Bash's command line.
+set -o vi
+
+# In insert mode, press j then k to return to command mode.
+bind -m vi-insert '"jk": vi-movement-mode'
+
+# Keep Ctrl-L bound to clearing the screen in both vi modes.
+bind -m vi-insert '"\C-l": clear-screen'
+bind -m vi-command '"\C-l": clear-screen'
+
+# Readline completion conveniences.
+bind 'set show-all-if-ambiguous on'
+bind 'set completion-ignore-case on'
+bind 'set colored-stats on'
+bind 'set colored-completion-prefix on'
+
+# History: ignore duplicates and commands prefixed with a space.
+HISTCONTROL=ignoreboth
+HISTSIZE=5000
+HISTFILESIZE=10000
+shopt -s histappend
+shopt -s cmdhist
+
+# Save history after each command and reload other sessions' history.
+_history_sync() {
+    history -a
+    history -n
+}
+PROMPT_COMMAND="_history_sync${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+
+# Safer and more convenient interactive behavior.
+shopt -s checkwinsize
+shopt -s cdspell
+shopt -s globstar
+shopt -s no_empty_cmd_completion
+
+# Less destructive file operations.
+alias cp='cp -i'
+alias mv='mv -i'
+alias rm='rm -i'
+
+# Handy navigation and listings.
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+# Make common tools colorize output when supported.
+if command -v dircolors >/dev/null 2>&1; then
+    eval "$(dircolors -b 2>/dev/null)"
+    alias ls='ls --color=auto'
+fi
+
+# Prompt
+PS1='\[\e[1;36m\]\u@\h: [ \w\[\e[0m\] ]\n\$ '
+
+
+# Useful defaults.
+export EDITOR="${EDITOR:-vi}"
+export PAGER="${PAGER:-less}"
+export LESS="${LESS:--FRX}"
+
+function y() {
+  local tmp cwd
+  tmp="$(mktemp -t yazi-cwd.XXXXXX)" || return
+  command yazi "$@" --cwd-file="$tmp"
+  cwd="$(cat -- "$tmp")"
+  if [[ -n "$cwd" && "$cwd" != "$PWD" && -d "$cwd" ]]; then
+    builtin cd -- "$cwd"
+  fi
+  rm -f -- "$tmp"
+}

@@ -249,3 +249,12 @@ sort_by      	 = "none"
 sort_sensitive = false
 sort_reverse 	 = false
 sort_translit  = false
+
+[[opener.yacreader]]
+run = "YACReader %s1"
+desc = "YACReader"
+orphan = true
+
+[[open.prepend_rules]]
+url = "*.cbz"
+use = [ "yacreader", "open" ]
